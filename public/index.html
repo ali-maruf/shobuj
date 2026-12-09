@@ -33,6 +33,9 @@
       <symbol id="i-pot" viewBox="0 0 24 24"><path d="M5 9h14l-1.7 10.2a1 1 0 0 1-1 .8H7.7a1 1 0 0 1-1-.8Z"/><path d="M4 9h16"/></symbol>
       <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z"/></symbol>
       <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14.3V5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/></symbol>
+      <symbol id="i-roof" viewBox="0 0 24 24"><path d="M3 9.5h18"/><path d="M4.5 9.5V20h15V9.5"/><path d="M4.5 9.5V7h3v2.5M16.5 9.5V6.5"/><path d="M14.5 6.5c0-1.6 1-2.6 2-3 1 .4 2 1.4 2 3Z"/><path d="M9 20v-4h6v4"/></symbol>
+      <symbol id="i-balcony" viewBox="0 0 24 24"><path d="M5 3.5v8M19 3.5v8"/><path d="M8.5 11.5v-5h7v5"/><path d="M3.5 11.5h17"/><path d="M4.5 11.5V20M19.5 11.5V20M4.5 15.5h15M8.5 11.5V20M12 11.5V20M15.5 11.5V20"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></symbol>
       <symbol id="i-basket" viewBox="0 0 24 24"><path d="M4 10h16l-1.6 8.3a2 2 0 0 1-2 1.7H7.6a2 2 0 0 1-2-1.7Z"/><path d="M8 10l3-6M16 10l-3-6M9.5 14v2.5M14.5 14v2.5"/></symbol>
     </defs>
   </svg>
@@ -45,6 +48,7 @@
       </a>
       <nav class="links" aria-label="Main">
         <a href="#planner">Planner</a>
+        <a href="#garden">3D</a>
         <a href="#why">Why</a>
         <button class="cmd-btn" type="button" data-open-cmd aria-label="Open command bar">
           <svg class="ico"><use href="#i-cmd"/></svg><span>K</span>
@@ -57,10 +61,47 @@
     <section class="hero wrap">
       <p class="eyebrow">Chhad bagan planner · ছাদ বাগান</p>
       <h1>What will your roof grow?</h1>
-      <p class="lede">Choose a month and how much sun you get.<br>Shobuj suggests what to plant.</p>
+      <p class="lede">Tell us about your space, the month and your sun.<br>Shobuj plans your garden and shows it to you in 3D.</p>
     </section>
 
     <section id="planner" class="wrap planner" aria-label="Planner">
+      <p class="step"><span>1</span>Your space</p>
+
+      <div class="field">
+        <div class="field-head"><span class="label">Where</span></div>
+        <div class="segmented two" id="space" role="radiogroup" aria-label="Where">
+          <button type="button" role="radio" data-space="roof"><svg class="ico"><use href="#i-roof"/></svg><b>Rooftop</b><small>Open roof, chhad</small></button>
+          <button type="button" role="radio" data-space="balcony"><svg class="ico"><use href="#i-balcony"/></svg><b>Balcony</b><small>Narrow, railing</small></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="label" for="area">Total area</label>
+          <span class="value" id="area-out"></span>
+        </div>
+        <input class="range" type="range" id="area" min="2" max="300" step="1">
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="label" for="garden">Space for plants</label>
+          <span class="value" id="garden-out"></span>
+        </div>
+        <input class="range" type="range" id="garden" min="1" max="300" step="1">
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="label">Goal</span></div>
+        <div class="segmented" id="goal" role="radiogroup" aria-label="Goal">
+          <button type="button" role="radio" data-goal="food"><svg class="ico"><use href="#i-basket"/></svg><b>Grow food</b><small>Shak, veg, herbs</small></button>
+          <button type="button" role="radio" data-goal="cool"><svg class="ico"><use href="#i-thermo"/></svg><b>Keep cool</b><small>Vines, shade</small></button>
+          <button type="button" role="radio" data-goal="both"><svg class="ico"><use href="#i-leaf"/></svg><b>Both</b><small>A little of each</small></button>
+        </div>
+      </div>
+
+      <p class="step"><span>2</span>Season and light</p>
+
       <div class="field">
         <div class="field-head">
           <span class="label">Month</span>
@@ -81,7 +122,34 @@
       <p class="note" id="note"></p>
     </section>
 
+    <section id="garden" class="garden" aria-label="Your garden in 3D">
+      <div class="wrap">
+        <p class="step"><span>3</span>Your garden</p>
+        <h2 class="plan-title" id="plan-title">&nbsp;</h2>
+        <p class="muted plan-sub" id="plan-sub">&nbsp;</p>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <canvas id="scene" aria-label="3D model of your garden"></canvas>
+          <div class="tip3d" id="tip3d" hidden></div>
+          <p class="stage-hint"><svg class="ico"><use href="#i-rotate"/></svg>Drag to turn · hover a pot</p>
+          <p class="stage-fallback" id="stage-fallback" hidden>3D view isn’t available on this device. Your plan is below.</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <dl class="stats">
+          <div><dt>Pots</dt><dd id="s-pots">–</dd></div>
+          <div><dt>Plants</dt><dd id="s-varieties">–</dd></div>
+          <div><dt>Space greened</dt><dd id="s-coverage">–</dd></div>
+          <div><dt>Water / day</dt><dd id="s-water">–</dd></div>
+        </dl>
+        <ul class="legend" id="legend"></ul>
+        <p class="fine muted">Estimates only. Pot counts leave about 40% of your space for walking and watering. Water is a rough daily guide for this month.</p>
+      </div>
+    </section>
+
     <section class="wrap results" aria-live="polite">
+      <p class="step"><span>4</span>Everything you can sow</p>
       <h2 class="results-title" id="results-title">&nbsp;</h2>
       <ul class="list" id="list"></ul>
     </section>
@@ -136,6 +204,12 @@
     <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
   </dialog>
 
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
   <script src="/app.js" type="module"></script>
 </body>
 </html>

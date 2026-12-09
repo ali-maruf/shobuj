@@ -4,7 +4,7 @@
 
 Design **Shobuj** (সবুজ, "green") — a rooftop garden (*chhad bagan*) planner for Dhaka and the rest of Bangladesh.
 
-**What it does.** The visitor picks a month and how much sun their roof or balcony gets. Shobuj suggests vegetables, herbs and plants that grow well in Bangladesh's climate at that time of year, with days to harvest, pot size and one practical tip for each.
+**What it does.** The visitor first describes their space — rooftop or balcony, total area, how much they can plant, and a goal (food, cool, both). Then they pick a month and how much sun their roof or balcony gets. Shobuj suggests vegetables, herbs and plants that grow well in Bangladesh's climate at that time of year, with days to harvest, pot size and one practical tip for each.
 
 **Feel.** Quiet, confident, Apple-like. Not flashy, not bare. Big calm headline, small precise controls, lots of air. Roughly 80% of every screen should be empty space. Someone who has never gardened should understand it in five seconds.
 
@@ -27,7 +27,9 @@ Design **Shobuj** (সবুজ, "green") — a rooftop garden (*chhad bagan*) p
 1. **Header** — logo and name on the left, three quiet links on the right. Thin hairline beneath, frosted on scroll.
 2. **Hero** — one line headline, one line of help text.
 3. **Month** — 12 short month pills in a single row, with the Bangla season name shown beneath.
+0. **Your space (step 1, comes first)** — Rooftop/Balcony segmented control, two thin Apple-style sliders (total area, space for plants, in m² with sq ft beside), and a Goal control.
 4. **Sun** — a three-way segmented control with icons and hours (6+ h, 3–6 h, under 3 h).
+4b. **Your garden in 3D** — a wide, softly lit stage. The roof is drawn from the inputs: slab, parapet, stair room, water tank; pots packed into the garden area, vines on bamboo canopies, plants growing in with a short ease. Neighbouring buildings appear for partial/low light. Drag to turn, hover a pot for its name. Below: four big numbers (pots, plants, % greened, water a day) and a row of plant chips.
 5. **Results** — a simple list: icon, English and Bangla name, days to harvest, pot size, one tip. Best matches first.
 6. **Why** — three short facts on why rooftop gardens matter in Dhaka.
 7. **Footer** — name, one-line mission, keyboard shortcuts, links, credit.

@@ -7,7 +7,7 @@
 **What will your roof grow?**
 
 A calm, simple *chhad bagan* (ছাদ বাগান · rooftop garden) planner for Dhaka and the rest of Bangladesh.
-Pick a month and how much sun your roof or balcony gets — Shobuj tells you what to plant.
+Tell it how big your roof or balcony is, how much of it you can give to plants, the month and your sun — Shobuj plans the pots and shows you the garden in **3D**.
 
 [**Live site →**](https://shobuj-garden.vercel.app) &nbsp;·&nbsp; [API](https://shobuj-garden.vercel.app/api/suggest?month=10&sun=full) &nbsp;·&nbsp; [Design prompt](DESIGN_PROMPT.md)
 
@@ -27,12 +27,15 @@ The hard part is knowing *what to sow, and when*. That's the only thing Shobuj d
 
 ## Features
 
+- 📐 **Your space first** — rooftop or balcony, total area and how much of it you can plant (in m², with sq ft shown), and a goal: grow food, keep cool, or both.
+- 🧊 **Live 3D garden** — your roof is built in 3D with its parapet, stair room and water tank (or a balcony with railings), then filled with the planned pots. Vines get bamboo *macha* canopies, neighbouring buildings appear when you pick partial or low light. Drag to turn it, hover a pot to see what it is.
+- 🧮 **A real plan** — how many pots of each plant fit, how much of your space turns green, and roughly how much water it needs a day this month.
 - 🗓 **Month picker** with the Bangla season — Sheet, Boshonto, Grishmo, Borsha, Shorot, Hemonto — and a short rooftop tip for each.
 - ☀️ **Three light levels** — full sun (6+ h), partial (3–6 h), low light (under 3 h).
 - 🌱 **37 plants** tuned for Bangladesh's climate — shak, gourds, beans, roots, herbs, fruit trees, flowers and shade-loving houseplants — each with its Bangla name, days to harvest, pot size and one practical tip.
 - ⌨️ **Keyboard first** — `←` `→` month · `1` `2` `3` sunlight · `T` this month · `⌘K` command bar.
-- 🔗 **Shareable** — your choice is saved in the URL, e.g. `/?month=7&sun=partial`.
-- ✏️ **Custom icon set** — every icon is a hand-drawn line SVG on a 24px grid. No icon libraries, no frameworks, no build step.
+- 🔗 **Shareable** — your whole plan is saved in the URL, e.g. `/?space=roof&area=100&garden=30&goal=cool&month=4&sun=full`.
+- ✏️ **Custom icon set** — every icon is a hand-drawn line SVG on a 24px grid. No icon libraries, no frameworks, no build step. The only dependency is [three.js](https://threejs.org), loaded from a CDN for the 3D view.
 
 ## Design
 
@@ -48,7 +51,26 @@ That's the whole palette. Greys are Ink at lower opacity. Type is the system fon
 
 ## API
 
-One endpoint, served as a Vercel serverless function.
+Two endpoints, served as Vercel serverless functions.
+
+### Plan a garden
+
+```http
+GET /api/plan?space=roof&area=100&garden=30&goal=both&month=10&sun=full
+```
+
+| Param | Values |
+|---|---|
+| `space` | `roof` · `balcony` |
+| `area` | total area in m² (`1`–`1000`) |
+| `garden` | m² you can give to plants (capped at `area`) |
+| `goal` | `food` · `cool` · `both` |
+| `month` | `1`–`12` |
+| `sun` | `full` · `partial` · `low` |
+
+Returns `items` (each plant with its pot count and footprint), `stats` (`pots`, `varieties`, `coverage` %, `planted` m², `water` L/day) and the full `plants` list. Pot counts leave about 40% of the space free for walking and watering.
+
+### Suggest plants
 
 ```http
 GET /api/suggest?month=10&sun=full
@@ -87,12 +109,15 @@ Then open <http://localhost:3000>.
 
 ```
 shobuj/
+├── api/plan.js         # Serverless API → /api/plan
 ├── api/suggest.js      # Serverless API → /api/suggest
 ├── lib/plants.js       # Months, seasons and all plant data
+├── lib/plan.js         # Turns space + goal + season into a pot plan
 ├── public/
 │   ├── index.html      # Markup + custom SVG icon set
 │   ├── style.css       # Three-colour design system
 │   ├── app.js          # Planner, shortcuts, ⌘K command bar
+│   ├── garden3d.js     # Three.js scene: roof, pots and plants
 │   └── favicon.svg
 ├── dev.js              # Zero-dependency local server
 ├── vercel.json
