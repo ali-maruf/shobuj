@@ -1,0 +1,14 @@
+name: 🐛 Something's wrong
+description: A bug, a wrong sowing month, or the 3D view misbehaving.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: "Paste the page link — it includes your plan." }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect? }
+  - type: input
+    id: device
+    attributes: { label: Device and browser, placeholder: "iPhone 15, Safari" }
