@@ -1,6 +1,6 @@
 {
   "name": "shobuj",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Rooftop garden (chhad bagan) planner for Bangladesh — pick a month and your sun, get plants that grow.",
   "type": "module",
   "private": true,
