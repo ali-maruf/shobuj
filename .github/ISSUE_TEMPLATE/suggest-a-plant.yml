@@ -1,0 +1,24 @@
+name: 🌱 Suggest a plant
+description: Know something that grows well on a Bangladeshi roof? Tell us.
+labels: [plant-data]
+body:
+  - type: input
+    id: name
+    attributes: { label: Plant name (English and Bangla), placeholder: "Mustard greens · সরিষা শাক" }
+    validations: { required: true }
+  - type: input
+    id: months
+    attributes: { label: Months to sow, placeholder: "Oct, Nov, Dec" }
+    validations: { required: true }
+  - type: dropdown
+    id: sun
+    attributes:
+      label: Light it needs
+      multiple: true
+      options: [Full sun (6+ h), Partial (3–6 h), Low light (under 3 h)]
+  - type: input
+    id: pot
+    attributes: { label: Pot size, placeholder: "Shallow tray" }
+  - type: textarea
+    id: tip
+    attributes: { label: One practical tip, description: "What do you wish someone had told you?" }
