@@ -9,7 +9,7 @@
 A calm, simple *chhad bagan* (ছাদ বাগান · rooftop garden) planner for Dhaka and the rest of Bangladesh.
 Pick a month and how much sun your roof or balcony gets — Shobuj tells you what to plant.
 
-[**Live site →**](https://shobuj.vercel.app) &nbsp;·&nbsp; [API](https://shobuj.vercel.app/api/suggest?month=10&sun=full) &nbsp;·&nbsp; [Design prompt](DESIGN_PROMPT.md)
+[**Live site →**](https://shobuj-garden.vercel.app) &nbsp;·&nbsp; [API](https://shobuj-garden.vercel.app/api/suggest?month=10&sun=full) &nbsp;·&nbsp; [Design prompt](DESIGN_PROMPT.md)
 
 </div>
 
